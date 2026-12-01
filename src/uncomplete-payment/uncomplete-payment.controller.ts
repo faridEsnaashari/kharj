@@ -32,6 +32,8 @@ import {
 export class UncompletePaymentController {
   constructor(private uncompletePaymentService: UncompletePaymentService) {}
 
+  // POST
+  // /uncomplete-payments/upload/bank-export
   @Post('upload/bank-export')
   @UsePipes(new ZodValidationPipe(uploadPaymentDtoSchema))
   @UseGuards(HasAccessGuard)
@@ -42,6 +44,8 @@ export class UncompletePaymentController {
     return this.uncompletePaymentService.uploadBandExport(dto, req.user);
   }
 
+  // GET
+  // /uncomplete-payments
   @Get('')
   @UseGuards(HasAccessGuard)
   @UsePipes(new ZodValidationPipe(getAllUncompletePaymentsDtoSchema))
@@ -55,6 +59,8 @@ export class UncompletePaymentController {
     );
   }
 
+  // POST
+  // /uncomplete-payments/text
   @Post('text')
   @UsePipes(new ZodValidationPipe(PaymentTextDtoSchema))
   @UseGuards(HasAccessGuard)
@@ -62,6 +68,8 @@ export class UncompletePaymentController {
     return this.uncompletePaymentService.paymentText(dto, req.user);
   }
 
+  // DELETE
+  // /uncomplete-payments/:id
   @Delete(':id')
   @UsePipes(new ZodValidationPipe(deleteUncompletePaymentsDtoSchema))
   @UseGuards(HasAccessGuard)

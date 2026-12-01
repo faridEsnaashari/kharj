@@ -21,6 +21,8 @@ import {
 export class ExchangeController {
   constructor(private exchangeService: ExchangeService) {}
 
+  // POST
+  // /exchange
   @Post()
   @UsePipes(new ZodValidationPipe(createExchangeDtoSchema))
   @UseGuards(HasAccessGuard)
@@ -31,6 +33,8 @@ export class ExchangeController {
     return this.exchangeService.createExchange(dto, req.user);
   }
 
+  // DELETE
+  // /exchange/:id
   @Delete(':id')
   @UseGuards(HasAccessGuard)
   async deleteExchange(@Param('id') id: number, @Req() req: { user: User }) {

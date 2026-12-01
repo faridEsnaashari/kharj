@@ -21,12 +21,16 @@ import {
 export class DebtController {
   constructor(private debtService: DebtService) {}
 
+  // GET
+  // /debt
   @Get()
   @UsePipes(new ZodValidationPipe(getAllDebtDtoSchema))
   async getAllDebts(@Req() req: { user: User }, @Query() query: GetAllDebtDto) {
     return this.debtService.getAllDebts(query, req.user);
   }
 
+  // GET
+  // /debt/summary
   @Get('summary')
   @UsePipes(new ZodValidationPipe(getDebtSummaryDtoSchema))
   async getDebtSummary(

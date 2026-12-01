@@ -2184,3 +2184,7 @@ VITE_API_URL=http://localhost:3000
   by hand (add the enum member *and* an entry in the logic file's returned
   object), but the frontend picks it up automatically the next time it
   fetches the list — no matching frontend file to remember to update.
+- Every controller route method has a two-line comment directly above its first decorator giving
+  the HTTP method and full route path (controller prefix + method route), e.g.
+  `// POST` / `// /auth/signin`. Whenever you add, remove, rename or re-path a controller method
+  (or change a `@Controller()` prefix), update these comments in the same change.

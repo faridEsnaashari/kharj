@@ -24,6 +24,8 @@ import { GetAllUnitDto, getAllUnitDtoSchema } from './dtos/get-all-unit.dto';
 export class UnitController {
   constructor(private unitService: UnitService) {}
 
+  // GET
+  // /unit
   @Get()
   @UsePipes(new ZodValidationPipe(getAllUnitDtoSchema))
   async findAllUnits(
@@ -33,17 +35,23 @@ export class UnitController {
     return this.unitService.findAllUnits(query, req.user);
   }
 
+  // GET
+  // /unit/:id
   @Get(':id')
   async findOneUnit(@Param('id') id: number, @Req() req: { user: User }) {
     return this.unitService.findOneUnit(id, req.user);
   }
 
+  // POST
+  // /unit
   @Post()
   @UsePipes(new ZodValidationPipe(createUnitDtoSchema))
   async createUnit(@Req() req: { user: User }, @Body() dto: CreateUnitDto) {
     return this.unitService.createUnit(dto, req.user);
   }
 
+  // PUT
+  // /unit/:id
   @Put(':id')
   @UsePipes(new ZodValidationPipe(updateUnitDtoSchema))
   async updateUnit(
@@ -54,6 +62,8 @@ export class UnitController {
     return this.unitService.updateUnit(id, dto, req.user);
   }
 
+  // DELETE
+  // /unit/:id
   @Delete(':id')
   async deleteUnit(@Param('id') id: number, @Req() req: { user: User }) {
     return this.unitService.deleteUnit(id, req.user);

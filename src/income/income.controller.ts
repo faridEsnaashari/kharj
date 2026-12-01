@@ -33,11 +33,15 @@ import {
 export class IncomeController {
   constructor(private incomeService: IncomeService) {}
 
+  // GET
+  // /income/categories
   @Get('categories')
   getIncomeCategories() {
     return this.incomeService.getIncomeCategories();
   }
 
+  // GET
+  // /income
   @Get()
   @UsePipes(new ZodValidationPipe(getAllIncomeDtoSchema))
   async getAllIncomes(
@@ -47,17 +51,23 @@ export class IncomeController {
     return this.incomeService.getAllIncomes(query, req.user);
   }
 
+  // GET
+  // /income/:id
   @Get(':id')
   async findOneIncome(@Param('id') id: number) {
     return this.incomeService.findOneIncome(id);
   }
 
+  // POST
+  // /income
   @Post()
   @UsePipes(new ZodValidationPipe(createIncomeDtoSchema))
   async createIncome(@Req() req: { user: User }, @Body() dto: CreateIncomeDto) {
     return this.incomeService.createIncome(dto, req.user);
   }
 
+  // PUT
+  // /income/:id
   @Put(':id')
   @UsePipes(new ZodValidationPipe(updateIncomeDtoSchema))
   async updateIncome(
@@ -68,6 +78,8 @@ export class IncomeController {
     return this.incomeService.updateIncome(id, dto, req.user);
   }
 
+  // DELETE
+  // /income/:id
   @Delete(':id')
   async deleteIncome(@Param('id') id: number, @Req() req: { user: User }) {
     return this.incomeService.deleteIncome(id, req.user);

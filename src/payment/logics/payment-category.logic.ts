@@ -29,5 +29,9 @@ export function getPaymentCategoryOptions(): Record<
     date: { key: PaymentCategory.DATE, value: 'date' },
     gift: { key: PaymentCategory.GIFT, value: 'gift' },
     health: { key: PaymentCategory.HEALTH, value: 'health' },
+    entertainment: {
+      key: PaymentCategory.ENTERTAINMENT,
+      value: 'entertainment',
+    },
   };
 }
