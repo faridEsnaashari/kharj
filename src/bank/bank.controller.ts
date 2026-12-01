@@ -24,6 +24,8 @@ import { GetAllBankDto, getAllBankDtoSchema } from './dtos/get-all-bank.dto';
 export class BankController {
   constructor(private bankService: BankService) {}
 
+  // GET
+  // /bank
   @Get()
   @UsePipes(new ZodValidationPipe(getAllBankDtoSchema))
   async findAllBanks(
@@ -33,17 +35,23 @@ export class BankController {
     return this.bankService.findAllBanks(query, req.user);
   }
 
+  // GET
+  // /bank/:id
   @Get(':id')
   async findOneBank(@Param('id') id: number, @Req() req: { user: User }) {
     return this.bankService.findOneBank(id, req.user);
   }
 
+  // POST
+  // /bank
   @Post()
   @UsePipes(new ZodValidationPipe(createBankDtoSchema))
   async createBank(@Req() req: { user: User }, @Body() dto: CreateBankDto) {
     return this.bankService.createBank(dto, req.user);
   }
 
+  // PUT
+  // /bank/:id
   @Put(':id')
   @UsePipes(new ZodValidationPipe(updateBankDtoSchema))
   async updateBank(
@@ -54,6 +62,8 @@ export class BankController {
     return this.bankService.updateBank(id, dto, req.user);
   }
 
+  // DELETE
+  // /bank/:id
   @Delete(':id')
   async deleteBank(@Param('id') id: number, @Req() req: { user: User }) {
     return this.bankService.deleteBank(id, req.user);

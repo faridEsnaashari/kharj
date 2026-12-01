@@ -20,6 +20,8 @@ import {
 export class TransactionController {
   constructor(private transactionService: TransactionService) {}
 
+  // GET
+  // /transaction/recent-activity
   @Get('recent-activity')
   @UsePipes(new ZodValidationPipe(getRecentActivityDtoSchema))
   async getRecentActivity(

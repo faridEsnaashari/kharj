@@ -32,6 +32,8 @@ import { User } from 'src/user/entities/user.entity';
 export class AccountController {
   constructor(private accountService: AccountService) {}
 
+  // GET
+  // /account
   @Get()
   @UsePipes(new ZodValidationPipe(getAllAccountsDtoSchema))
   async findAllAccounts(
@@ -41,6 +43,8 @@ export class AccountController {
     return this.accountService.findAllAccounts(query, req.user);
   }
 
+  // GET
+  // /account/static/group-by-unit
   @Get('static/group-by-unit')
   @UsePipes(new ZodValidationPipe(getAccountStatisticDtoSchema))
   async getGroupByUnit(
@@ -50,6 +54,8 @@ export class AccountController {
     return this.accountService.getGroupByUnit(query, req.user);
   }
 
+  // GET
+  // /account/static/weekly-payment-income
   @Get('static/weekly-payment-income')
   @UsePipes(new ZodValidationPipe(getAccountStatisticDtoSchema))
   async getWeeklyPaymentIncome(
@@ -59,11 +65,15 @@ export class AccountController {
     return this.accountService.getWeeklyPaymentIncome(query, req.user);
   }
 
+  // GET
+  // /account/:id
   @Get(':id')
   async findOneAccount(@Param('id') id: number, @Req() req: { user: User }) {
     return this.accountService.findOneAccount(id, req.user);
   }
 
+  // POST
+  // /account
   @Post()
   @UsePipes(new ZodValidationPipe(createAccountDtoSchema))
   async createAccount(
@@ -73,6 +83,8 @@ export class AccountController {
     return this.accountService.createAccount(dto, req.user);
   }
 
+  // DELETE
+  // /account/:id
   @Delete(':id')
   async deleteAccount(@Param('id') id: number, @Req() req: { user: User }) {
     return this.accountService.deleteAccount(id, req.user);

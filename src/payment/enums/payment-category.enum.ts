@@ -22,4 +22,5 @@ export enum PaymentCategory {
   DATE = 'DATE',
   GIFT = 'GIFT',
   HEALTH = 'HEALTH',
+  ENTERTAINMENT = 'ENTERTAINMENT',
 }

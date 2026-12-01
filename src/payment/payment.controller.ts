@@ -33,11 +33,15 @@ import {
 export class PaymentController {
   constructor(private paymentService: PaymentService) {}
 
+  // GET
+  // /payment/categories
   @Get('categories')
   getPaymentCategories() {
     return this.paymentService.getPaymentCategories();
   }
 
+  // GET
+  // /payment
   @Get()
   @UsePipes(new ZodValidationPipe(getAllPaymentsDtoSchema))
   async getAllPayments(
@@ -47,6 +51,8 @@ export class PaymentController {
     return this.paymentService.getAllPayments(query, req.user);
   }
 
+  // POST
+  // /payment
   @Post()
   @UsePipes(new ZodValidationPipe(createPaymentDtoSchema))
   async createPayment(
@@ -56,6 +62,8 @@ export class PaymentController {
     return this.paymentService.createPayment(dto, req.user);
   }
 
+  // PUT
+  // /payment/:id
   @Put(':id')
   @UsePipes(new ZodValidationPipe(updatePaymentDtoSchema))
   async updatePayment(
@@ -66,6 +74,8 @@ export class PaymentController {
     return this.paymentService.updatePayment(id, dto, req.user);
   }
 
+  // DELETE
+  // /payment/:id
   @Delete(':id')
   async deletePayment(@Param('id') id: number, @Req() req: { user: User }) {
     return this.paymentService.deletePayment(id, req.user);

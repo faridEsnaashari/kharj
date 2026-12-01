@@ -16,6 +16,8 @@ import { FileService } from './file.service';
 export class FileController {
   constructor(private fileService: FileService) {}
 
+  // POST
+  // /file/upload
   @Post('upload')
   @UsePipes(new ZodValidationPipe(uploadDtoSchema))
   @UseInterceptors(FileInterceptor('file'))
@@ -24,6 +26,8 @@ export class FileController {
     return this.fileService.upload(file);
   }
 
+  // POST
+  // /file/upload/bank-payment
   @Post('upload/bank-payment')
   @UsePipes(new ZodValidationPipe(uploadDtoSchema))
   @UseInterceptors(FileInterceptor('file'))

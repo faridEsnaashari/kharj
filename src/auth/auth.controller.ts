@@ -7,12 +7,16 @@ import { SigninDto, signinDtoSchema } from './dtos/signin.dto';
 export class AuthController {
   constructor(private authService: AuthService) {}
 
+  // POST
+  // /auth/signin
   @UsePipes(new ZodValidationPipe(signinDtoSchema))
   @Post('signin')
   async signin(@Body() signinDto: SigninDto) {
     return this.authService.signin(signinDto);
   }
 
+  // POST
+  // /auth/signup
   @UsePipes(new ZodValidationPipe(signinDtoSchema))
   @Post('signup')
   async signup(@Body() signinDto: SigninDto) {

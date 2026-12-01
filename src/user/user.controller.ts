@@ -7,6 +7,8 @@ import { HasAccessGuard } from 'src/common/gaurds/hasAccess.gaurd';
 export class UserController {
   constructor(private userService: UserService) {}
 
+  // GET
+  // /user/related-user
   @Get('related-user')
   @UseGuards(HasAccessGuard)
   async getRelatedUsers(@Req() req: { user: User }) {
