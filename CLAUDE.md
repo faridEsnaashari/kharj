@@ -50,6 +50,27 @@ debts automatically. The name "خرج" means "expense" in Persian.
      reply which specs were added/changed and that they haven't been run.
   5. Mention any STAGE precondition the new tests rely on (e.g. a migration the user still has to
      run), since the pre-push hook will fail until it's done.
+- **Every API change updates the Yaak requests in the same change.** Yaak's `kharj` folder holds one
+  subfolder per backend module (`app`, `auth`, `bank`, `uncomplete-payment`, ...) with at least one
+  request per controller route. Whenever a route is added, removed, renamed or re-pathed, or a
+  DTO's body/query fields, enum values or auth requirement change, update the matching request
+  through the Yaak MCP server before calling the change done:
+  1. Edit the existing request rather than creating a second one for the same route; create a new
+     one only for a new route (and a new module folder only for a new module), and delete the
+     request of a removed route.
+  2. Follow the existing conventions: URL `${[ host ]}/path`, bearer auth with `${[ token ]}` on
+     guarded routes only, path params as `:id` with a matching `:id` URL parameter, JSON bodies
+     holding every required field with a valid example value, optional query filters added but
+     disabled, and optional body fields and allowed enum values listed in the description.
+     Never write a real password or token into a request.
+  3. Touch only the `kharj` folder; the workspace also holds other projects' requests.
+  4. **Do not send requests unless the user asks** — the active Yaak environment may be
+     `kharj-Production`, and most routes mutate real data.
+  5. Re-list the `kharj` folder afterwards and confirm its method + path set still matches the
+     `@Get`/`@Post`/`@Put`/`@Delete` routes in `src/**/*.controller.ts`.
+
+  The MCP server is `http://127.0.0.1:64343/mcp` and only runs while the Yaak app is open. If it
+  isn't reachable, don't skip this silently: say in the reply which requests still need updating.
 - **Never kill a server you didn't start yourself** — the user may have their own
   backend/frontend running (default ports `3006`/`5173`) for their own work; killing it
   out from under them is disruptive and not yours to decide. If a default port is

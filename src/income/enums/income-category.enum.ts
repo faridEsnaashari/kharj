@@ -6,4 +6,5 @@ export enum IncomeCategory {
   EXCHANGE = 'EXCHANGE',
   SNAPP = 'SNAPP',
   MS = 'MS',
+  BIMEH = 'BIMEH',
 }
