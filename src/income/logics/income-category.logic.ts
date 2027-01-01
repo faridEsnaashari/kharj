@@ -13,5 +13,6 @@ export function getIncomeCategoryOptions(): Record<
     exchange: { key: IncomeCategory.EXCHANGE, value: 'exchange' },
     snapp: { key: IncomeCategory.SNAPP, value: 'snapp' },
     ms: { key: IncomeCategory.MS, value: 'ms' },
+    bimeh: { key: IncomeCategory.BIMEH, value: 'bimeh' },
   };
 }
